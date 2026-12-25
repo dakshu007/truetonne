@@ -10,6 +10,7 @@ Landing page for TrueTonne, CBAM software for Indian exporters of steel and alum
 
 - `npm install`, then `npm run dev` for http://localhost:3000
 - `npm run typecheck` and `npm run build` before every commit. There are no automated tests.
+- `npm run build:pages` makes plain files in `out` for GitHub Pages. `.github/workflows/pages.yml` runs it on every push to `main` and publishes to https://dakshu007.github.io/truetonne/ once Pages is on.
 - Scores: `npm run build && npm start`, then `npx lighthouse@13.9.1 http://localhost:3000` for phones and the same with `--preset=desktop` for computers. It needs Chrome. In a container add `--chrome-flags="--headless=new --no-sandbox"`.
 
 ## The owner's rules
@@ -26,6 +27,8 @@ Landing page for TrueTonne, CBAM software for Indian exporters of steel and alum
 - `src/pages` is the website. React turns it into plain HTML at build time, and no React runs in the browser (`unstable_runtimeJS: false`). Hooks, state and `onClick` do nothing there.
 - `src/client` is the browser script, in plain TypeScript. `main.ts` starts the code check, calculator, form and menu. It finds elements by id, class or data attribute, so change the markup and the script together.
 - `src/app` has the sign-up route, `llms.txt`, `llms-full.txt`, robots, sitemap, manifest and 404 page. It has the full Next.js runtime, so the software itself goes here.
+- Write every address on this site with `at()` from `src/config/site.ts`, for example `at("/privacy")`. GitHub Pages serves the site from `/truetonne`, so a bare `/privacy` breaks there.
+- GitHub Pages has no server: no `/api` routes and no custom headers. There the form posts straight to `NEXT_PUBLIC_LEAD_URL` (`src/client/form.ts`).
 - `src/lib` is shared by the server and the browser script. Keep it small.
 - `src/styles` is bundled and placed inside each page's HTML.
 - `scripts/client.mjs` makes `src/generated` and `public/_client`. `npm run dev` and `npm run build` run it. Never edit or commit those two folders.

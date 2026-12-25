@@ -1,13 +1,13 @@
 import { Menu, X } from "lucide-react";
-import { site } from "@/config/site";
+import { at, site } from "@/config/site";
 import { Mark } from "./Mark";
 
 export const LINKS = [
-  { href: "/#how", label: "How it works" },
-  { href: "/#cost", label: "Calculator" },
-  { href: "/#dates", label: "Dates" },
-  { href: "/#price", label: "Price" },
-  { href: "/#questions", label: "Questions" },
+  { href: at("/#how"), label: "How it works" },
+  { href: at("/#cost"), label: "Calculator" },
+  { href: at("/#dates"), label: "Dates" },
+  { href: at("/#price"), label: "Price" },
+  { href: at("/#questions"), label: "Questions" },
 ];
 
 const links = LINKS.map((l) => (
@@ -21,14 +21,14 @@ export function Header() {
     <>
       <header className="top">
         <div className="wrap top-row">
-          <a className="brand" href="/" aria-label={`${site.name} home`}>
+          <a className="brand" href={at("/")} aria-label={`${site.name} home`}>
             <Mark />
             {site.name}
           </a>
           <nav className="top-links" aria-label="Main">
             {links}
           </nav>
-          <a className="btn btn-small" href="/#start">
+          <a className="btn btn-small" href={at("/#start")}>
             <span>
               Get <span className="roomy">your first </span>report
             </span>
@@ -55,7 +55,7 @@ export function Header() {
           </button>
         </div>
         <nav aria-label="Sections">{links}</nav>
-        <a className="btn" href="/#start">
+        <a className="btn" href={at("/#start")}>
           Get your first report
         </a>
       </div>

@@ -1,5 +1,5 @@
 import { CircleCheck } from "lucide-react";
-import { site } from "@/config/site";
+import { at, site } from "@/config/site";
 import { param, tool } from "@/lib/webmcp";
 
 type Field = {
@@ -82,7 +82,7 @@ export function LeadForm() {
             </p>
           )}
           <p className="fine">
-            We use these details only to contact you about your report. Read our <a href="/privacy">privacy note</a>.
+            We use these details only to contact you about your report. Read our <a href={at("/privacy")}>privacy note</a>.
           </p>
         </div>
       </form>

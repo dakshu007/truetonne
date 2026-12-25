@@ -2,7 +2,7 @@ import type { PageConfig } from "next";
 import { Seo } from "@/components/Seo";
 import { Shell } from "@/components/Shell";
 import { analytics } from "@/config/analytics";
-import { site } from "@/config/site";
+import { at, site } from "@/config/site";
 
 export const config: PageConfig = { unstable_runtimeJS: false };
 
@@ -52,7 +52,7 @@ export default function Privacy() {
           )}
           {!email && !whatsapp && " Reply to any message we send you and we'll do it."}
         </p>
-        <a className="btn" href="/">
+        <a className="btn" href={at("/")}>
           Back to the home page
         </a>
       </article>

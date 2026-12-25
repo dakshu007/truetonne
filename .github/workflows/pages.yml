@@ -1,0 +1,54 @@
+# Publishes the site on GitHub Pages after every push to main.
+# Until Pages is on (Settings, Pages, Source: GitHub Actions) it stops after the first job.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Is Pages on?
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.pages.outcome == 'success' }}
+      address: ${{ steps.pages.outputs.base_url }}
+    steps:
+      - id: pages
+        uses: actions/configure-pages@v6
+        continue-on-error: true
+
+  publish:
+    name: Build and publish
+    needs: check
+    if: needs.check.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:pages
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ needs.check.outputs.address }}
+          NEXT_PUBLIC_LEAD_URL: ${{ vars.LEAD_WEBHOOK_URL }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+      - id: publish
+        uses: actions/deploy-pages@v5

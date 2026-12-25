@@ -6,7 +6,7 @@ Landing page for TrueTonne, CBAM software for Indian exporters of steel and alum
 
 Built with Next.js, React and three.js.
 
-**Where it stands on 25 December 2026:** the landing page is finished and tested. The software it describes isn't built yet, and the site has no public address yet.
+**Where it stands on 25 December 2026:** the landing page is finished and tested. The software it describes isn't built yet. The site goes live at https://dakshu007.github.io/truetonne/ once [GitHub Pages is turned on](#put-it-live).
 
 ## Continue in Claude Code
 
@@ -33,8 +33,9 @@ Claude Code reads [`CLAUDE.md`](CLAUDE.md) by itself. It explains how the site i
 - [ ] Add the analytics code in `src/config/analytics.ts`
 - [ ] Add the WhatsApp number and email in `src/config/site.ts`
 - [ ] [Connect the sign-up form](#save-sign-ups-to-a-google-sheet). Until then it tells visitors it could not send.
+- [ ] [Turn on GitHub Pages](#put-it-live), then test the link at pagespeed.web.dev
 - [ ] Check that the name TrueTonne is free to use, and get a domain
-- [ ] [Put it live](#put-it-live), then test it at pagespeed.web.dev
+- [ ] Before selling from the site: move it to a host that allows business sites
 - [ ] After 4 January 2027: update the carbon price at the top of `src/lib/cbam.ts`
 - [ ] When the 2028 product list becomes law: check the codes in `src/lib/cbam-codes.ts`
 - [ ] Build the software. Until then, the first reports are made by hand.
@@ -49,6 +50,7 @@ npm run dev        # http://localhost:3000
 npm run typecheck  # check the code for type mistakes
 npm run build      # production build
 npm start          # run the production build
+npm run build:pages  # plain files for GitHub Pages, in the "out" folder
 ```
 
 ## Check the scores
@@ -90,7 +92,10 @@ function doPost(e) {
 ```
 
 2. Choose Deploy, New deployment, Web app. Execute as yourself, access: Anyone.
-3. Set the web app address as `LEAD_WEBHOOK_URL`. On your computer it goes in a file called `.env.local`. On the live site it goes in the host's environment variables. Never commit it.
+3. Save the web app address as `LEAD_WEBHOOK_URL`:
+   - **GitHub Pages:** [Settings, Secrets and variables, Actions](https://github.com/dakshu007/truetonne/settings/variables/actions), Variables tab, New repository variable. The next push publishes it. Anyone can read this address in the page, so use one that only adds rows.
+   - **A host with a server:** its environment variables. The address stays private.
+   - **Your computer:** a file called `.env.local`, which is never committed.
 
 Zapier, Make, Slack or your own server also work. Each sign-up arrives as JSON with `name`, `phone`, `company`, `code` and `at`.
 
@@ -100,7 +105,22 @@ Paste the embed code into `src/config/analytics.ts`. It starts on the visitor's 
 
 ## Put it live
 
-GitHub stores the code. To give the site a public address, connect this repository to a host that runs Next.js, such as Vercel:
+### GitHub Pages
+
+Once Pages is on, every push to `main` publishes the site at **https://dakshu007.github.io/truetonne/**. To turn it on:
+
+1. On GitHub's free plan, Pages only works for public repositories. In [Settings](https://github.com/dakshu007/truetonne/settings), scroll to the bottom and choose Change visibility. Everyone can then read the code and this file.
+2. In [Settings, Pages](https://github.com/dakshu007/truetonne/settings/pages), set Source to **GitHub Actions**.
+3. In [Actions](https://github.com/dakshu007/truetonne/actions/workflows/pages.yml), press Run workflow. It takes about two minutes. After this it runs by itself.
+
+Good to know:
+
+- GitHub [doesn't allow Pages for running an online business](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Use the link to show people the site, and move to another host before selling from it.
+- Agentic Browsing shows 2/2 there instead of 3/3. The llms.txt check only looks at the top of a domain, and this site sits in a folder.
+
+### A host with a server
+
+The site also runs on any host for Next.js, such as Vercel:
 
 1. On vercel.com choose Add New, Project, and pick `truetonne`. The default settings are right.
 2. Set `LEAD_WEBHOOK_URL`.

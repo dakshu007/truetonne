@@ -15,6 +15,8 @@ const watch = process.argv.includes("--watch");
 const outdir = "public/_client";
 const styles = ["base", "top", "story", "sections"];
 const made = { script: "", css: "" };
+const fonts = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/fonts/`;
+const env = (name) => JSON.stringify(process.env[name] ?? "");
 
 async function save() {
   if (!made.script || !made.css) return;
@@ -48,7 +50,7 @@ const script = await context({
   minify: !watch,
   metafile: true,
   legalComments: "eof",
-  define: { "process.env.NEXT_PUBLIC_PREVIEW": JSON.stringify(process.env.NEXT_PUBLIC_PREVIEW ?? "") },
+  define: { "process.env.PAGES": env("PAGES"), "process.env.NEXT_PUBLIC_LEAD_URL": env("NEXT_PUBLIC_LEAD_URL") },
   plugins: [
     report("client script", ({ metafile }) => {
       const main = Object.entries(metafile.outputs).find(([, o]) => o.entryPoint === "src/client/main.ts");
@@ -62,11 +64,11 @@ const css = await context({
   bundle: true,
   write: false,
   minify: true,
-  external: ["/fonts/*"],
+  external: ["*.woff2"],
   target: ["chrome111", "safari16.4", "firefox115"],
   plugins: [
     report("client styles", ({ outputFiles }) => {
-      made.css = outputFiles[0].text.trim();
+      made.css = outputFiles[0].text.trim().replaceAll("../../public/fonts/", fonts);
     }),
   ],
 });

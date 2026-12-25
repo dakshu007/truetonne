@@ -1,4 +1,5 @@
 import { Head, Html, Main, NextScript } from "next/document";
+import { at } from "@/config/site";
 import assets from "@/generated/assets.json";
 
 /**
@@ -17,7 +18,7 @@ export default function Document() {
           <link
             key={file}
             rel="preload"
-            href={`/fonts/${file}.woff2`}
+            href={at(`/fonts/${file}.woff2`)}
             as="font"
             type="font/woff2"
             crossOrigin="anonymous"
@@ -25,7 +26,7 @@ export default function Document() {
         ))}
         <style dangerouslySetInnerHTML={{ __html: assets.css }} />
         <script dangerouslySetInnerHTML={{ __html: wakeEarly }} />
-        <script type="module" src={assets.script} />
+        <script type="module" src={at(assets.script)} />
       </Head>
       <body>
         <Main />

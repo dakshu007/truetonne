@@ -1,13 +1,13 @@
 @font-face {
   font-family: "Google Sans";
-  src: url("/fonts/google-sans-v1.woff2") format("woff2");
+  src: url("../../public/fonts/google-sans-v1.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/poppins-v1.woff2") format("woff2");
+  src: url("../../public/fonts/poppins-v1.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
@@ -15,7 +15,7 @@
 /* The rupee sign has its own tiny files, so the main fonts stay small */
 @font-face {
   font-family: "Google Sans";
-  src: url("/fonts/google-sans-rupee-v1.woff2") format("woff2");
+  src: url("../../public/fonts/google-sans-rupee-v1.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
   unicode-range: U+20B9;
@@ -23,7 +23,7 @@
 
 @font-face {
   font-family: "Poppins";
-  src: url("/fonts/poppins-rupee-v1.woff2") format("woff2");
+  src: url("../../public/fonts/poppins-rupee-v1.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
   unicode-range: U+20B9;

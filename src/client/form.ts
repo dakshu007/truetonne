@@ -1,7 +1,24 @@
-import { checkLead } from "@/lib/lead";
+import { checkLead, type Lead } from "@/lib/lead";
 import { answerAgent } from "@/lib/webmcp";
 
-const PREVIEW = process.env.NEXT_PUBLIC_PREVIEW === "1";
+/** GitHub Pages has no server, so from there a sign-up goes straight to this address. */
+const PAGES = process.env.PAGES === "1";
+const DIRECT = process.env.NEXT_PUBLIC_LEAD_URL ?? "";
+
+async function post(lead: Lead) {
+  if (!PAGES) {
+    return fetch("/api/lead", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(lead),
+    });
+  }
+  const { website, ...details } = lead;
+  // A robot filled the hidden field. Say yes and drop it.
+  if (website) return new Response();
+  // Sent as plain text. For JSON, browsers first ask permission in a way a Google Sheet can't answer.
+  return fetch(DIRECT, { method: "POST", body: JSON.stringify({ ...details, at: new Date().toISOString() }) });
+}
 
 /** The sign-up form. Returns a way to fill in the HS code from the check on the first screen. */
 export function setUpForm(): (code: string) => void {
@@ -28,7 +45,7 @@ export function setUpForm(): (code: string) => void {
 
   function fail(message: string) {
     problem.textContent = message;
-    if (elsewhere) elsewhere.hidden = PREVIEW;
+    if (elsewhere) elsewhere.hidden = false;
     return message;
   }
 
@@ -40,18 +57,14 @@ export function setUpForm(): (code: string) => void {
       field(first)?.focus();
       return `Not sent. ${Object.values(errors).join(" ")}`;
     }
-    if (PREVIEW) return fail("This is a preview, so nothing was sent. The form works once the site is live.");
+    if (PAGES && !DIRECT) return fail("Sign-ups aren't open yet, so nothing was sent.");
 
     problem.textContent = "";
     button.disabled = true;
     const label = button.textContent;
     button.textContent = "Sending";
     try {
-      const reply = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(lead),
-      });
+      const reply = await post(lead);
       if (!reply.ok) throw new Error(String(reply.status));
       const done = document.querySelector<HTMLTemplateElement>("#lead-done")!.content.cloneNode(true) as DocumentFragment;
       const card = done.firstElementChild as HTMLElement;

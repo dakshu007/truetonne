@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 
+export const dynamic = "force-static";
+
 /** Search and AI crawlers that are welcome to read and quote the page. */
 const AI_READERS = [
   "Googlebot",

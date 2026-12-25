@@ -12,6 +12,12 @@ function siteUrl() {
   return "http://localhost:3000";
 }
 
+/** The folder the site sits in: nothing on its own domain, "/truetonne" on GitHub Pages. */
+const folder = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+/** Wrap every address on this site in this, so it also works on GitHub Pages. */
+export const at = (path: string) => folder + path;
+
 export const site = {
   name: "TrueTonne",
   url: siteUrl(),

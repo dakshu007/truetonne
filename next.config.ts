@@ -2,7 +2,14 @@ import type { NextConfig } from "next";
 
 const forever = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
 
-const config: NextConfig = {
+/** `npm run build:pages` makes plain files for GitHub Pages, which has no server to set headers. */
+const pages: NextConfig = {
+  output: "export",
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH,
+  reactStrictMode: true,
+};
+
+const server: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   async headers() {
@@ -29,4 +36,4 @@ const config: NextConfig = {
   },
 };
 
-export default config;
+export default process.env.PAGES === "1" ? pages : server;

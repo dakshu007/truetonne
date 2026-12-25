@@ -1,4 +1,4 @@
-import { site } from "@/config/site";
+import { at, site } from "@/config/site";
 import { sources } from "@/content/page";
 import { LINKS } from "./Header";
 import { Mark } from "./Mark";
@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="foot">
       <div className="wrap">
         <div>
-          <a className="brand" href="/" aria-label={`${site.name} home`}>
+          <a className="brand" href={at("/")} aria-label={`${site.name} home`}>
             <Mark />
             {site.name}
           </a>
@@ -49,7 +49,7 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <a href="/privacy">Privacy</a>
+              <a href={at("/privacy")}>Privacy</a>
             </li>
           </ul>
         </nav>

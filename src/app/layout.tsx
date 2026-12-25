@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { analytics } from "@/config/analytics";
-import { seo, site } from "@/config/site";
+import { at, seo, site } from "@/config/site";
 import "@/styles/base.css";
 import "@/styles/top.css";
 import "@/styles/story.css";
@@ -16,10 +16,10 @@ export const metadata: Metadata = {
   description: seo.description,
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "32x32" },
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: at("/favicon.ico"), sizes: "32x32" },
+      { url: at("/icon.svg"), type: "image/svg+xml" },
     ],
-    apple: "/apple-icon.png",
+    apple: at("/apple-icon.png"),
   },
   openGraph: { siteName: site.name, locale: "en_IN", images: ["/og.jpg"] },
 };
