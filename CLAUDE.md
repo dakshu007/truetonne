@@ -10,7 +10,7 @@ Landing page for TrueTonne, CBAM software for Indian exporters of steel and alum
 
 - `npm install`, then `npm run dev` for http://localhost:3000
 - `npm run typecheck` and `npm run build` before every commit. There are no automated tests.
-- `npm run build:pages` makes plain files in `out` for GitHub Pages. `.github/workflows/pages.yml` runs it on every push to `main` and publishes to https://dakshu007.github.io/truetonne/ once Pages is on.
+- `npm run build:pages` makes plain files in `out` for GitHub Pages. `.github/workflows/pages.yml` runs it on every push to `main` and publishes to https://dakshu007.github.io/truetonne/.
 - Scores: `npm run build && npm start`, then `npx lighthouse@13.9.1 http://localhost:3000` for phones and the same with `--preset=desktop` for computers. It needs Chrome. In a container add `--chrome-flags="--headless=new --no-sandbox"`.
 
 ## The owner's rules

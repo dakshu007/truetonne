@@ -6,7 +6,7 @@ Landing page for TrueTonne, CBAM software for Indian exporters of steel and alum
 
 Built with Next.js, React and three.js.
 
-**Where it stands on 25 December 2026:** the landing page is finished and tested. The software it describes isn't built yet. The site goes live at https://dakshu007.github.io/truetonne/ once [GitHub Pages is turned on](#put-it-live).
+**Where it stands on 25 December 2026:** the landing page is finished and tested. It is online at **https://dakshu007.github.io/truetonne/**. The software it describes isn't built yet.
 
 ## Continue in Claude Code
 
@@ -33,7 +33,7 @@ Claude Code reads [`CLAUDE.md`](CLAUDE.md) by itself. It explains how the site i
 - [ ] Add the analytics code in `src/config/analytics.ts`
 - [ ] Add the WhatsApp number and email in `src/config/site.ts`
 - [ ] [Connect the sign-up form](#save-sign-ups-to-a-google-sheet). Until then it tells visitors it could not send.
-- [ ] [Turn on GitHub Pages](#put-it-live), then test the link at pagespeed.web.dev
+- [ ] Test https://dakshu007.github.io/truetonne/ at pagespeed.web.dev
 - [ ] Check that the name TrueTonne is free to use, and get a domain
 - [ ] Before selling from the site: move it to a host that allows business sites
 - [ ] After 4 January 2027: update the carbon price at the top of `src/lib/cbam.ts`
@@ -107,11 +107,9 @@ Paste the embed code into `src/config/analytics.ts`. It starts on the visitor's 
 
 ### GitHub Pages
 
-Once Pages is on, every push to `main` publishes the site at **https://dakshu007.github.io/truetonne/**. To turn it on:
+Every push to `main` publishes the site at **https://dakshu007.github.io/truetonne/**. To publish without a push, open [Actions](https://github.com/dakshu007/truetonne/actions/workflows/pages.yml) and press Run workflow.
 
-1. On GitHub's free plan, Pages only works for public repositories. In [Settings](https://github.com/dakshu007/truetonne/settings), scroll to the bottom and choose Change visibility. Everyone can then read the code and this file.
-2. In [Settings, Pages](https://github.com/dakshu007/truetonne/settings/pages), set Source to **GitHub Actions**.
-3. In [Actions](https://github.com/dakshu007/truetonne/actions/workflows/pages.yml), press Run workflow. It takes about two minutes. After this it runs by itself.
+This needs two settings to stay as they are: the repository is public, and [Pages](https://github.com/dakshu007/truetonne/settings/pages) has its Source set to GitHub Actions.
 
 Good to know:
 
