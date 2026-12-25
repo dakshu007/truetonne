@@ -1,0 +1,13 @@
+node_modules
+.next
+out
+.env
+.env.local
+next-env.d.ts
+src/generated
+public/_client
+*.tsbuildinfo
+.DS_Store
+# Personal Claude Code files
+CLAUDE.local.md
+.claude/settings.local.json
